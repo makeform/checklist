@@ -1,5 +1,10 @@
 # Change Logs
 
+## v3.0.5
+
+ - move `@plotdb/srcbuild` to devDependencies
+
+
 ## v3.0.4
 
  - fix bug: answers can still be changed in view mode. treat view mode as readonly
