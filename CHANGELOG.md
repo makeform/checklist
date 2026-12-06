@@ -1,5 +1,11 @@
 # Change Logs
 
+## v3.0.6
+
+ - `export`: one column per item, answered as `是` / `否` ( i18n )
+ - upgrade `@plotdb/srcbuild` and `fedep` ( npm audit: no high / critical left )
+
+
 ## v3.0.5
 
  - move `@plotdb/srcbuild` to devDependencies
