@@ -7,6 +7,8 @@ module.exports =
     i18n:
       "zh-TW":
         checktype: info: ["勾選", "為正確答案"]
+        "是": "是"
+        "否": "否"
         sample: [
         * desc: "check list item", note: "this is the note of check list item"
         * desc: "check list item 1", note: "this is the note of check list item 1"
@@ -15,6 +17,8 @@ module.exports =
         ]
       "en":
         checktype: info: ["check", "to pass validation"]
+        "是": "Yes"
+        "否": "No"
         sample: [
         * desc: "新檢查項目", note: "這是新檢查項目的說明文字"
         * desc: "檢查項目 1", note: "這是檢查項目 1 的說明文字"
@@ -136,6 +140,16 @@ mod = ({root, ctx, data, parent, i18n, t}) ->
 
 
   render: -> if @mod.child.view => @mod.child.view.render!
+  # one column per item, answered as 是 / 否.
+  export: ->
+    v = @value! or {}
+    items!map (d, i) ->
+      d = if typeof(d) == \string => {description: d} else d
+      desc = if typeof(d.description) == \object => hitf!totext(d.description) else (d.description or '')
+      # answers are keyed by `getkey`, yet `validate` reads them by description; accept both.
+      ans = v[getkey d] or v[d.description]
+      value = if ans == \yes => t(\是) else if ans == \no => t(\否) else ''
+      {uid: "#{d.key or i}", path: [desc or "#{i + 1}"], sort-key: [i], value}
   validate: ->
     v = @value! or {}
     invalid-length = items!
